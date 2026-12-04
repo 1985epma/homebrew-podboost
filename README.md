@@ -7,15 +7,13 @@ presets, audio sharing across headphones of any brand and firmware checks.
 ## Install
 
 ```bash
-brew install --cask 1985epma/podboost/podboost
-```
-
-Or tap first:
-
-```bash
 brew tap 1985epma/podboost
+brew trust 1985epma/podboost
 brew install --cask podboost
 ```
+
+`brew trust` is needed once: recent Homebrew versions only load casks from
+third-party taps you have trusted.
 
 **First launch:** PodBoost isn't notarized by Apple, so macOS blocks the first
 open. Go to **System Settings › Privacy & Security** and click **Open Anyway**.

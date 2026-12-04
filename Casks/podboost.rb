@@ -4,7 +4,7 @@ cask "podboost" do
 
   url "https://github.com/1985epma/podboost/releases/download/v#{version}/PodBoost-#{version}.zip"
   name "PodBoost"
-  desc "AirPods companion with battery, noise control, EQ, audio sharing and firmware checks"
+  desc "AirPods companion with battery, noise control, EQ and audio sharing"
   homepage "https://github.com/1985epma/podboost"
 
   livecheck do
@@ -13,7 +13,7 @@ cask "podboost" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "PodBoost.app"
 
