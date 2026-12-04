@@ -1,6 +1,6 @@
 cask "podboost" do
-  version "1.0.0"
-  sha256 "3395dfe9f44df3c1fd7e697d4e88865981794d23003b5109d987f02640b7f290"
+  version "1.1.0"
+  sha256 "9c4851bdaf7ccdf25da6da0952e120d075ecdf253e45d0932e8c844272a16d52"
 
   url "https://github.com/1985epma/podboost/releases/download/v#{version}/PodBoost-#{version}.zip"
   name "PodBoost"
