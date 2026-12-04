@@ -17,11 +17,16 @@ cask "podboost" do
 
   app "PodBoost.app"
 
+  # PodBoost isn't notarized, so Gatekeeper would block every launch of the
+  # downloaded app. Drop the download quarantine so it opens normally.
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/PodBoost.app"]
+  end
+
   zap trash: "~/Library/Application Support/PodBoost"
 
   caveats <<~EOS
-    PodBoost is not notarized by Apple, so macOS blocks the first launch.
-    Open System Settings › Privacy & Security and click "Open Anyway".
-    Requires macOS 14.2 or later.
+    PodBoost isn't notarized by Apple; this cask removes the download
+    quarantine so macOS lets it open. Requires macOS 14.2 or later.
   EOS
 end
